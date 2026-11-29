@@ -63,6 +63,28 @@ if(UNIX AND NOT WIN32)
     # `selftest` exits on its own g_failures counter; `lendis` is a manual
     # decode-and-print subcommand, not a test.
     add_test(NAME kp_hooktool.selftest COMMAND kp_hooktool selftest)
+
+    # hookmanifest/v1 masked-pattern resolution. `selftest` is synthetic;
+    # `image <swkotor.exe> <manifest>` is the manual real-image check.
+    add_executable(kp_manifesttest
+        "${KP_TOOLS_DIR}/kp_manifesttest.cpp"
+        "${KP_SRC_DIR}/api/memory.cpp")
+    target_include_directories(kp_manifesttest PRIVATE "${CMAKE_BINARY_DIR}/luajit32/src")
+    target_link_libraries(kp_manifesttest PRIVATE kp_hooks kp_image
+                          "${CMAKE_BINARY_DIR}/luajit32/src/libluajit.a" m dl)
+    add_test(NAME kp_manifesttest.selftest COMMAND kp_manifesttest selftest)
+
+    add_executable(kp_luahooktest
+        "${KP_TOOLS_DIR}/kp_luahooktest.cpp"
+        "${KP_HOOKS_DIR}/lua_stub.cpp"
+        "${KP_HOOKS_DIR}/lua_bridge.cpp"
+        "${KP_SRC_DIR}/api/memory.cpp")
+    target_include_directories(kp_luahooktest PRIVATE "${CMAKE_BINARY_DIR}/luajit32/src")
+    target_link_libraries(kp_luahooktest PRIVATE kp_hooks kp_image
+                          "${CMAKE_BINARY_DIR}/luajit32/src/libluajit.a" m dl)
+    target_compile_options(kp_luahooktest PRIVATE -fcf-protection=none -fno-pie)
+    target_link_options(kp_luahooktest PRIVATE -no-pie)
+    add_test(NAME kp_luahooktest COMMAND kp_luahooktest)
 endif()
 
 # --- x86_64 detour engine --------------------------------------------------
@@ -100,17 +122,21 @@ if(KP_MINGW_CXX)
     )
     set(KP_HOOKS_WIN32_OBJDIR "${CMAKE_BINARY_DIR}/win32")
     set(KP_HOOKS_WIN32_OBJECTS)
+    file(GLOB KP_GENERATED_HEADERS "${KP_SRC_DIR}/generated/*.inc")
     foreach(src ${KP_HOOKS_WIN32_SOURCES})
         get_filename_component(name ${src} NAME_WE)
         set(obj "${KP_HOOKS_WIN32_OBJDIR}/hooks_${name}.obj")
-        file(GLOB KP_GENERATED_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/../generated/*.inc")
+        set(dep "${KP_HOOKS_WIN32_OBJDIR}/hooks_${name}.d")
         add_custom_command(
             OUTPUT ${obj}
             COMMAND ${CMAKE_COMMAND} -E make_directory ${KP_HOOKS_WIN32_OBJDIR}
             COMMAND ${CMAKE_COMMAND} -E env TMPDIR=${KP_COMPILER_TMPDIR}
                     ${KP_MINGW_CXX} -std=c++20 -Wall -Wextra -O2 -I${KP_SRC_DIR}
+                    -ffile-prefix-map=${CMAKE_SOURCE_DIR}=.
+                    -MD -MF ${dep}
                     -c ${src} -o ${obj}
             DEPENDS ${src} ${KP_GENERATED_HEADERS}
+            DEPFILE ${dep}
             COMMENT "i686-w64-mingw32-g++ ${name}.cpp"
             VERBATIM)
         list(APPEND KP_HOOKS_WIN32_OBJECTS ${obj})

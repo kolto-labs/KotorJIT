@@ -136,7 +136,7 @@
     },
     {
       "path": "coverage/10_cover.lua",
-      "sha256": "c13f64247ba86895849d42d4b32816957a4530a4ad5079d2a886818a879e77b3",
+      "sha256": "94dbc793e048b11c0487cb4157830e8b8b7df93306c7513870e5f0fc7c0cdfbe",
       "syntax": {
         "status": "required",
         "evidence": "generated host receipt"
@@ -1029,7 +1029,7 @@
     },
     {
       "path": "multiplayer/10_avatar_sync.lua",
-      "sha256": "954b9cdee1f17e9011f109a4f5d9dc55e62786dfdb52b3d6108db3d76e54a2c0",
+      "sha256": "15fd0a63793bf822d41de1d415f6b0ef84cbd87086df323c93a23dd1b3715440",
       "syntax": {
         "status": "required",
         "evidence": "generated host receipt"
@@ -1127,7 +1127,7 @@
     },
     {
       "path": "probe/10_position_trace.lua",
-      "sha256": "1dd76b8b044e31913ca414779ea9cf9e9ef5657ba6b07e869d04cb3d472af4e4",
+      "sha256": "be4405cd441712b22fc965ce1ee6ed0cc0a5e2397bcfe25ea3cc3f8ab40e390c",
       "syntax": {
         "status": "required",
         "evidence": "generated host receipt"
@@ -1403,7 +1403,7 @@
     },
     {
       "path": "cursed/110_footlocker_blaster.lua",
-      "sha256": "cdf9d55447b1dd6afefb86bbf0eada031a722daf3990b55d118f788c6db859f6",
+      "sha256": "7c3dc9f7ccd4beca1ace8d9a79965dabbad9321cf791067fd0ac5ebd6b32d16e",
       "syntax": {
         "status": "required",
         "evidence": "generated host receipt"
