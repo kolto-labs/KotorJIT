@@ -6,7 +6,7 @@ summary: "All code is merged to main (PR #1); evidence extract is staged locally
 keywords: ["kotorphasor", "lua-boundary-validation", "cloud-handoff", "capture-diagnostic", "kphasor.dll", "evidence-branch", "live-acceptance"]
 cwd: "repository root"
 resume_focus: "Continue from repository state only; pick the next follow-up with the user before reopening implementation or live validation."
-repository: "bodencrouch/KotorPhasor (private)"
+repository: "arrenkaetris/KotorPhasor (private)"
 repo_root_sha: "64c05e58fdfeba5cb730d524546b081de352245e"
 branch: "codex/lua-boundary-validation"
 worktree_path: "n/a (cloud)"

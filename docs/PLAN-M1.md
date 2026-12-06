@@ -700,7 +700,7 @@ A vanilla reference already exists at `MyBook/kotor_vanilla_refs/K1_vanilla/`.
 
 ## Prerequisites
 
-1. **GitHub access as `arrenkaetris`.** Current `gh` auth is `bodencrouch`, which cannot
+1. **GitHub access as `arrenkaetris`.** Current `gh` auth is `arrenkaetris`, which cannot
    resolve the target repo. Resolve before anything else: it gates delivery. Repo stays
    **private**; all work lands via `git` + `gh` against the private remote.
 2. **Reconcile the three MizuchiRE copies** into one authoritative tree before anyone reads
@@ -725,7 +725,7 @@ A vanilla reference already exists at `MyBook/kotor_vanilla_refs/K1_vanilla/`.
 **Repo:** `arrenkaetris/KotorPhasor`, **AGPL-3.0**: confirmed by the user as theirs and
 correct. It currently holds only `.gitignore`, `LICENSE`, `README.md`.
 
-**Access blocker to resolve before first push:** `gh` is authenticated as `bodencrouch`,
+**Access blocker to resolve before first push:** `gh` is authenticated as `arrenkaetris`,
 and that token **cannot resolve `arrenkaetris/KotorPhasor`** (GraphQL "Could not resolve").
 A second account, `oldrepublicwizard`, is present with an invalid keyring token. Working
 push access as `arrenkaetris` must be established first: otherwise the entire delivery path
@@ -821,7 +821,7 @@ and the runtime **refuses to install** on mismatch rather than installing inert.
 
 ## Open items
 
-- **`arrenkaetris/KotorPhasor` access.** Our `gh` token is `bodencrouch` and cannot resolve
+- **`arrenkaetris/KotorPhasor` access.** Our `gh` token is `arrenkaetris` and cannot resolve
   the repo; the account shows no public repos, consistent with it being private: which is
   where it stays until release. Push access as `arrenkaetris` must be established at kickoff.
 - Whether the TSL propagation pass clears its confidence bar for all VM entry points, or
